@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Michelle.Insights - Marketing & Data</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #000000;
+            --text-color: #ffffff;
+            --border-color: rgba(255, 255, 255, 0.6);
+            --accent-color: #d4a5a5; /* Color del logo */
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: 'Inter', sans-serif;
+            line-height: 1.5;
+            overflow-x: hidden;
+        }
+
+        /* --- HEADER --- */
+        header {
+            display: flex;
+            align-items: center;
+            padding: 20px 40px;
+            gap: 30px;
+        }
+
+        .logo-box {
+            width: 80px;
+            height: 80px;
+            border: 1.5px solid var(--border-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #fff; /* Fondo blanco como en la imagen */
+        }
+
+        .logo-box img { width: 100%; height: auto; }
+
+        nav {
+            display: flex;
+            gap: 15px;
+            border: 1px solid var(--border-color);
+            padding: 10px 20px;
+            position: relative;
+        }
+
+        .nav-item {
+            color: white;
+            text-decoration: none;
+            font-size: 0.8rem;
+            padding: 5px 15px;
+            border: 1px solid transparent;
+            cursor: pointer;
+            text-transform: uppercase;
+        }
+
+        .nav-item:hover { border: 1px solid var(--border-color); }
+
+        /* Menú Desplegable (Dropdown) */
+        .dropdown { position: relative; }
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: #000;
+            border: 1px solid var(--border-color);
+            min-width: 150px;
+            z-index: 10;
+        }
+        .dropdown:hover .dropdown-content { display: block; }
+        .dropdown-content a {
+            display: block;
+            padding: 10px;
+            color: white;
+            text-decoration: none;
+            font-size: 0.8rem;
+            border-bottom: 0.5px solid rgba(255,255,255,0.2);
+        }
+
+        /* --- LAYOUT PRINCIPAL --- */
+        .main-container {
+            display: grid;
+            grid-template-columns: 120px 1fr;
+            padding: 20px 40px;
+            gap: 40px;
+        }
+
+        /* Sidebar de Círculos */
+        .sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 60px;
+            padding-top: 40px;
+        }
+
+        .circle-nav {
+            width: 85px;
+            height: 85px;
+            border: 1.5px solid var(--border-color);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            font-size: 0.65rem;
+            padding: 10px;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .circle-nav:hover { background: rgba(255,255,255,0.1); }
+
+        /* Contenido */
+        .hero {
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+        }
+
+        .hero-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+
+        .hero-text { max-width: 600px; padding-top: 40px; }
+
+        .hero-text h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+        }
+
+        .hero-text p { font-size: 0.95rem; opacity: 0.9; }
+
+        .profile-container {
+            position: relative;
+            width: 200px;
+            height: 200px;
+        }
+
+        .profile-circle {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            border: 2px solid var(--border-color);
+            overflow: hidden;
+        }
+
+        .profile-circle img { width: 100%; height: 100%; object-fit: cover; }
+
+        /* Lista de Servicios */
+        .services-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .service-row {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .service-box {
+            border: 1px solid var(--border-color);
+            padding: 10px 20px;
+            min-width: 220px;
+            font-size: 0.85rem;
+            text-align: center;
+        }
+
+        .service-tag { font-size: 0.8rem; font-style: italic; opacity: 0.7; }
+
+        /* Botón Final */
+        .footer-cta {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 20px;
+        }
+
+        .cta-button {
+            border: 1.5px solid var(--border-color);
+            padding: 12px 40px;
+            background: transparent;
+            color: white;
+            cursor: pointer;
+            font-size: 0.9rem;
+            border-radius: 8px;
+            transition: 0.3s;
+        }
+
+        .cta-button:hover { background: white; color: black; }
+
+        @media (max-width: 768px) {
+            .main-container { grid-template-columns: 1fr; }
+            .sidebar { flex-direction: row; justify-content: space-around; }
+            .hero-top { flex-direction: column-reverse; align-items: center; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo-box">
+            <span style="color: #000; font-weight: bold;">MH</span>
+        </div>
+        <nav>
+            <a href="#" class="nav-item">Inicio</a>
+            <div class="dropdown">
+                <span class="nav-item">Servicios ▼</span>
+                <div class="dropdown-content">
+                    <a href="#">Auditoría</a>
+                    <a href="#">Estrategias</a>
+                    <a href="#">Reportes</a>
+                </div>
+            </div>
+            <a href="#" class="nav-item">Insights</a>
+            <a href="#" class="nav-item">Sobre Mi</a>
+        </nav>
+    </header>
+
+    <div class="main-container">
+        <aside class="sidebar">
+            <div class="circle-nav">Marketing Digital</div>
+            <div class="circle-nav">Análisis de datos</div>
+            <div class="circle-nav">Estrategias con IA</div>
+        </aside>
+
+        <main class="hero">
+            <div class="hero-top">
+                <div class="hero-text">
+                    <h1>Transformo datos en estrategias de crecimiento de negocios</h1>
+                    <p>Muchas empresas tienen datos, pero pocas saben qué hacer con ellos. Mi trabajo es eliminar ese ruido y ofrecerles una hoja de ruta clara para que cada decisión esté respaldada por números.</p>
+                </div>
+                <div class="profile-container">
+                    <div class="profile-circle">
+                        <img src="https://via.placeholder.com/200" alt="Michelle">
+                    </div>
+                </div>
+            </div>
+
+            <div class="services-list">
+                <div class="service-row">
+                    <div class="service-box">Automatización de estrategias</div>
+                    <span class="service-tag">ChatGPT/Claude</span>
+                </div>
+                <div class="service-row">
+                    <div class="service-box">Análisis Predictivos</div>
+                    <span class="service-tag">Python/Power BI</span>
+                </div>
+                <div class="service-row">
+                    <div class="service-box">Optimización de Contenidos</div>
+                    <span class="service-tag">Zapier</span>
+                </div>
+            </div>
+
+            <div class="footer-cta">
+                <button class="cta-button">Ver Metodología</button>
+            </div>
+        </main>
+    </div>
+
+</body>
+</html>
